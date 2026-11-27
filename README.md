@@ -29,7 +29,7 @@ Buka `index.html` di browser. Untuk pengalaman yang konsisten, gunakan ekstensi 
 
 ## Personalisasi
 
-1. Ganti `[Nama Kamu]`, `[Nama Sekolah]`, rentang pendidikan, email, dan tautan sosial di `index.html`.
+1. Nama portfolio diatur pada `PROFILE.name` di `js/script.js`; sesuaikan `[Nama Sekolah]`, rentang pendidikan, email, dan tautan sosial dengan informasi milikmu.
 2. Sesuaikan objek `PROFILE` di `js/script.js` agar isi CV dan alamat tujuan form kontak cocok dengan informasi pada halaman.
 3. Ubah skill dan indikator `--level` pada `index.html` sesuai kemampuan sebenarnya.
 4. Ganti kartu, gambar, dan URL proyek hanya dengan karya dan tautan yang tersedia. Hapus penanda demo setelah proyek benar-benar siap.
