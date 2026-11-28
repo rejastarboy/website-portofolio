@@ -33,7 +33,7 @@ Buka `index.html` di browser. Untuk pengalaman yang konsisten, gunakan ekstensi 
 2. Sesuaikan objek `PROFILE` di `js/script.js` agar isi CV dan alamat tujuan form kontak cocok dengan informasi pada halaman.
 3. Ubah skill dan indikator `--level` pada `index.html` sesuai kemampuan sebenarnya.
 4. Ganti kartu, gambar, dan URL proyek hanya dengan karya dan tautan yang tersedia. Hapus penanda demo setelah proyek benar-benar siap.
-5. Tambahkan gambar sertifikat milik sendiri ke `assets/images/`, kemudian ubah slot placeholder pada bagian pendidikan.
+5. Sertifikat HTML Fundamentals dari Coddy ditampilkan pada bagian perjalanan dan pendidikan. PDF dan thumbnail-nya berada di `assets/certificates/`; perbarui tautan dan thumbnail saat menambahkan sertifikat lain.
 6. Sesuaikan terjemahan pada objek `translations` di `js/script.js` bila konten halaman diedit.
 
 ## Deploy ke GitHub Pages
