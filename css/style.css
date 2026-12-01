@@ -22,6 +22,11 @@
 .timeline-certificate-meta a{color:var(--green)}
 .timeline-certificate-link{margin-top:13px}
 @media(max-width:700px){.hero-art .avatar-card{width:min(65%,290px)}}
+.education-grid{grid-template-columns:1fr 1fr;align-items:start;gap:24px}
+.education-column-title{margin:0 0 16px;padding-bottom:14px;border-bottom:1px solid var(--line);font:10px var(--mono);letter-spacing:.7px}
+.certificate-card{align-items:stretch;flex-direction:column;gap:18px;padding:17px}
+.certificate-preview{width:100%;flex-basis:auto;aspect-ratio:1.75}
+@media(max-width:700px){.education-grid{grid-template-columns:1fr;gap:28px}}
 .page-loader{background:var(--bg)}
 .loader-mark{color:var(--text)}
 .loader-mark span{color:var(--cream)}
