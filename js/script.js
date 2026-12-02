@@ -159,68 +159,6 @@ contactForm.addEventListener("submit", (event) => {
     : "Your email app should open. If it does not, send your message to the address shown.";
 });
 
-// Build a small one-page PDF locally, without uploading profile information.
-function makePdf(lines) {
-  const escapePdf = (value) => value.replace(/[^\x20-\x7E]/g, "?").replace(/([\\()])/g, "\\$1");
-  const commands = ["BT", "/F1 18 Tf", "50 790 Td", `(${escapePdf(lines[0])}) Tj`, "/F1 10 Tf"];
-  lines.slice(1).forEach((line) => commands.push("0 -22 Td", `(${escapePdf(line)}) Tj`));
-  commands.push("ET");
-  const stream = commands.join("\n");
-  const objects = [
-    "<< /Type /Catalog /Pages 2 0 R >>",
-    "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-    "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>",
-    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
-    `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`
-  ];
-  let pdf = "%PDF-1.4\n";
-  const offsets = [0];
-  objects.forEach((object, index) => {
-    offsets.push(pdf.length);
-    pdf += `${index + 1} 0 obj\n${object}\nendobj\n`;
-  });
-  const xrefOffset = pdf.length;
-  pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
-  offsets.slice(1).forEach((offset) => { pdf += `${String(offset).padStart(10, "0")} 00000 n \n`; });
-  pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`;
-  return new Blob([pdf], { type: "application/pdf" });
-}
-document.querySelector("#download-cv").addEventListener("click", () => {
-  const isEnglish = currentLanguage === "en";
-  const lines = [
-    PROFILE.name,
-    isEnglish ? "Aspiring Web Developer | PPLG Student" : "Calon Web Developer | Siswa PPLG",
-    `Email: ${PROFILE.email}`,
-    `GitHub: ${PROFILE.github}`,
-    `Location: ${PROFILE.location}`,
-    "",
-    isEnglish ? "PROFILE" : "PROFIL",
-    isEnglish ? "Vocational student learning web development and software fundamentals." : "Siswa SMK yang sedang belajar pengembangan web dan dasar-dasar perangkat lunak.",
-    "",
-    isEnglish ? "EDUCATION" : "PENDIDIKAN",
-    PROFILE.school,
-    PROFILE.major,
-    PROFILE.studyPeriod,
-    "",
-    isEnglish ? "SKILLS — EDIT TO MATCH YOUR EXPERIENCE" : "KEAHLIAN — SESUAIKAN DENGAN PENGALAMAN",
-    "HTML, CSS, JavaScript, Python, PHP, Git & GitHub, Database",
-    "",
-    isEnglish ? "PROJECT" : "PROYEK",
-    "Jump Game — Scratch",
-    "",
-    isEnglish ? "Note: Replace all bracketed and placeholder details before sharing." : "Catatan: Ganti semua informasi placeholder sebelum membagikan CV ini."
-  ];
-  const url = URL.createObjectURL(makePdf(lines));
-  const download = document.createElement("a");
-  download.href = url;
-  download.download = "cv-placeholder.pdf";
-  document.body.append(download);
-  download.click();
-  download.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  showToast(isEnglish ? "CV placeholder PDF downloaded. Customize your details before sharing." : "CV PDF placeholder diunduh. Sesuaikan informasi sebelum dibagikan.");
-});
-
 const backToTop = document.querySelector("#back-to-top");
 function onScroll() {
   backToTop.classList.toggle("visible", window.scrollY > 420);
